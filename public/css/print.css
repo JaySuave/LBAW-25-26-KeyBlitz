@@ -1,0 +1,116 @@
+/* Print Stylesheet - Optimized for paper printing */
+
+@media print {
+    /* Hide navigation and interactive elements */
+    .navigation,
+    .user-menu,
+    .user-dropdown,
+    .icon-button,
+    .cart-button,
+    .notification-button,
+    footer,
+    .footer,
+    .btn-delete,
+    .listing-actions,
+    form button,
+    .sidebar,
+    .search-filters,
+    .pagination {
+        display: none !important;
+    }
+
+    /* Reset background colors and use black text for better printing */
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+        line-height: 1.5;
+    }
+
+    /* Ensure content takes full width */
+    .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Improve text contrast */
+    h1, h2, h3, h4, h5, h6,
+    p, span, div, a {
+        color: black !important;
+    }
+
+    /* Keep links visible with their URLs */
+    a[href]:after {
+        content: " (" attr(href) ")";
+        font-size: 10pt;
+        color: #666;
+    }
+
+    /* Don't show URLs for fragment identifiers or javascript links */
+    a[href^="#"]:after,
+    a[href^="javascript:"]:after {
+        content: "";
+    }
+
+    /* Page break management */
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+        page-break-inside: avoid;
+    }
+
+    img, table, figure {
+        page-break-inside: avoid;
+    }
+
+    /* Ensure images fit on page */
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Simplify borders and shadows for print */
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    /* Clean up table styles */
+    table {
+        border-collapse: collapse !important;
+        width: 100%;
+    }
+
+    table, th, td {
+        border: 1px solid #ddd !important;
+    }
+
+    th, td {
+        padding: 8px !important;
+        background: white !important;
+    }
+
+    /* Game cards and content cards */
+    .game-card,
+    .content-card {
+        border: 1px solid #ddd !important;
+        background: white !important;
+        margin-bottom: 15px;
+        page-break-inside: avoid;
+    }
+
+    /* Reviews and comments */
+    .review,
+    .comment {
+        border-bottom: 1px solid #ddd !important;
+        padding: 10px 0 !important;
+        background: white !important;
+    }
+
+    /* Orphans and widows - prevent single lines at page breaks */
+    p {
+        orphans: 3;
+        widows: 3;
+    }
+}

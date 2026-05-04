@@ -1,0 +1,388 @@
+:root,
+:root.dark-mode {
+  --listing-border: rgba(255, 255, 255, 0.08);
+  --listing-bg: rgba(15, 29, 48, 0.9);
+  --listing-muted: #cbd5e1;
+  --listing-accent: #4ea4ff;
+  --listing-text: #e7edf7;
+  --listing-form-bg: rgba(255, 255, 255, 0.03);
+}
+
+:root.light-mode {
+  --listing-border: #cbd5e1;
+  --listing-bg: #e0f7fa;
+  --listing-muted: #475569;
+  --listing-accent: #0891b2;
+  --listing-text: #0f172a;
+  --listing-form-bg: #ffffff;
+}
+
+/* High-contrast form controls for listings/create/edit */
+.form-contrast {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #1e3552;
+  color: #e7edf7;
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  font-size: 1.2rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+:root.light-mode .form-contrast {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+:root.light-mode .form-contrast:focus {
+  border-color: #0891b2;
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.18);
+  background: rgba(8, 145, 178, 0.06);
+  color: #0f172a;
+  caret-color: #0f172a;
+}
+
+:root.light-mode .form-contrast option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.form-contrast::-webkit-input-placeholder,
+.form-contrast:-ms-input-placeholder,
+.form-contrast::placeholder {
+  color: rgba(231, 237, 247, 0.65);
+}
+
+/* Listing cards (manage listings) */
+.listing-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.listing-card {
+  background: var(--listing-bg);
+  border: 1px solid var(--listing-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  color: var(--listing-text);
+}
+
+:root.light-mode .listing-card {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.listing-card-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--listing-text);
+}
+
+.listing-card-label {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin-bottom: 0.3rem;
+  transition: color 0.3s ease;
+}
+
+:root.light-mode .listing-card-label {
+  color: #0891b2;
+}
+
+.listing-status.status-ongoing {
+  background: rgba(78, 164, 255, 0.12);
+  color: #7dd3fc;
+}
+
+:root.light-mode .listing-status.status-ongoing {
+  background: rgba(8, 145, 178, 0.15);
+  color: #0891b2;
+}
+
+.listing-status.status-closed {
+  background: rgba(244, 63, 94, 0.12);
+  color: #fecdd3;
+}
+
+:root.light-mode .listing-status.status-closed {
+  background: rgba(220, 38, 38, 0.15);
+  color: #dc2626;
+}
+
+.listing-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.listing-card-meta {
+  margin: 0 0 0.25rem 0;
+  color: var(--listing-muted);
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.listing-price {
+  text-align: right;
+}
+
+.listing-price-amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: block;
+}
+
+.listing-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
+
+/* Make the first action (Edit) expand to fill available space, keeping Delete compact */
+.listing-card .listing-actions {
+  display: flex;
+  align-items: center;
+}
+.listing-card .listing-actions > form:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.listing-card .listing-actions > form:first-child button {
+  width: 100% !important;
+  justify-content: center !important;
+}
+.listing-card .listing-actions > form:not(:first-child) {
+  flex: 0 0 auto;
+}
+.listing-card .listing-actions > form:not(:first-child) button {
+  min-width: 96px !important;
+}
+
+/* Helper text in edit/create forms */
+.listing-help {
+  color: #e7edf7 !important;
+  display: block;
+  margin-bottom: 2.2rem;
+  font-size: 1.2rem;
+  opacity: 0.95;
+  transition: color 0.3s ease;
+}
+
+:root.light-mode .listing-help {
+  color: #0f172a !important;
+}
+
+.content-card form label,
+.content-card form .form-label,
+.content-card form small,
+.content-card form .text-muted {
+  color: #e7edf7 !important;
+  transition: color 0.3s ease;
+}
+
+:root.light-mode .content-card form label,
+:root.light-mode .content-card form .form-label,
+:root.light-mode .content-card form small,
+:root.light-mode .content-card form .text-muted {
+  color: #0f172a !important;
+}
+
+.content-card form .button.button-primary,
+.content-card form button.button-primary {
+  color: #ffffff !important;
+}
+
+:root.light-mode .content-card form .button.button-primary,
+:root.light-mode .content-card form button.button-primary,
+:root.light-mode .listing-actions .button-primary {
+  color: #0f172a !important;
+}
+
+/* Ensure create/cancel buttons inside content-card forms on listings pages keep white text in light mode */
+:root.light-mode .content-card form .button.button-primary,
+:root.light-mode .content-card form button.button-primary,
+:root.light-mode .content-card form .button.button-secondary,
+:root.light-mode .content-card form a.button-secondary,
+:root.light-mode .content-card form a.button,
+:root.light-mode .content-card form button {
+  color: #ffffff !important;
+}
+
+/* Force white text for action buttons inside listing cards in light mode */
+:root.light-mode .listing-card .button-primary,
+:root.light-mode .listing-card button.button-primary,
+:root.light-mode .listing-card .button-report,
+:root.light-mode .listing-card button.button-report,
+:root.light-mode .listing-actions .button-primary,
+:root.light-mode .listing-actions .button-report,
+:root.light-mode .content-card td .listing-actions > a.button,
+:root.light-mode .content-card td .listing-actions > form button {
+  color: #ffffff !important;
+}
+
+.listing-actions a,
+.listing-actions form {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.listing-actions form button {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+}
+
+.listing-actions .button-primary {
+  color: #ffffff !important;
+}
+
+/* Table styling for manage listings page when inside a content-card */
+.content-card .table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  color: #e9ecf5;
+}
+
+:root.light-mode .content-card .table {
+  color: #475569;
+}
+
+.content-card .table .text-decoration-line-through,
+.content-card .table .text-muted {
+  color: rgba(203,213,225,0.82) !important;
+}
+
+.content-card .table thead th {
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-weight: 700;
+  background: transparent;
+  padding: 0.9rem 0.75rem;
+  vertical-align: middle;
+}
+
+:root.light-mode .content-card .table thead th {
+  color: #475569;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.content-card .table tbody td {
+  padding: 0.9rem 0.75rem;
+  vertical-align: middle;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  background: transparent;
+  color: #e7edf7;
+}
+
+:root.light-mode .content-card .table tbody td {
+  color: #475569;
+  border-top: 1px solid #e0f2fe;
+}
+
+.content-card .table tbody tr:nth-child(odd) td {
+  background: rgba(255,255,255,0.012);
+}
+
+:root.light-mode .content-card .table tbody tr:nth-child(odd) td {
+  background: rgba(8, 145, 178, 0.04);
+}
+
+.content-card .table tbody tr:hover td {
+  background: rgba(255,255,255,0.03);
+}
+
+:root.light-mode .content-card .table tbody tr:hover td {
+  background: rgba(8, 145, 178, 0.08);
+}
+
+/* Remove the separator line under the final row in content-card tables */
+.content-card .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.content-card .table td,
+.content-card .table th {
+  font-size: 1.5rem;
+  line-height: 1.45;
+}
+
+.content-card td .listing-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-start; 
+  align-items: center;
+}
+
+.content-card td .listing-actions > a.button,
+.content-card td .listing-actions > form button {
+  min-width: 110px;
+  padding: 0.45rem 0.9rem;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Category clickable checkboxes styled as buttons */
+.category-grid {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.category-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.category-option input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.category-name {
+  display: inline-block;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.03);
+  color: var(--listing-text);
+  border: 1px solid rgba(255,255,255,0.06);
+  font-weight: 700;
+}
+
+:root.light-mode .category-name {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.category-option input[type="checkbox"]:checked + .category-name {
+  background: linear-gradient(120deg, #4ea4ff, #67c8ff);
+  color: #041226;
+  border-color: rgba(78,164,255,0.45);
+}
+
+:root.light-mode .category-option input[type="checkbox"]:checked + .category-name {
+  background: linear-gradient(120deg, #0891b2, #67c8ff);
+  color: #ffffff;
+}
+
+

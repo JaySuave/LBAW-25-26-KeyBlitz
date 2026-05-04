@@ -1,0 +1,111 @@
+:root{
+  --muted: #c2c8d6;
+  --card-light: transparent;
+  --text-light: #e7edf7;
+}
+
+:root.light-mode {
+  --muted: #475569;
+  --text-light: #0f172a;
+}
+
+.content-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+:root.light-mode .content-card {
+    background: #e0f7fa;
+    border-color: #cbd5e1;
+}
+
+.notifications-header h1 {
+    margin: 0 0 0.25rem 0;
+    font-size: 2rem;
+    color: var(--text-light);
+}
+
+.notifications-header .muted {
+    color: var(--muted);
+    margin: 0 0 0.5rem 0;
+}
+
+.notification-item {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: border-color 0.3s ease;
+}
+
+:root.light-mode .notification-item {
+    border-bottom-color: #cbd5e1;
+}
+
+.notification-item:last-child { 
+    border-bottom: none;
+}
+
+.notification-main{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.notification-body { min-width: 0; }
+.notification-title { display: block; font-weight: 700; font-size: 1.8rem; color: var(--text-light); }
+.notification-type { font-size: 1.25rem; color: var(--muted); transition: color 0.3s ease; }
+.notification-meta { font-size: 1.25rem; color: var(--muted); flex-shrink:0; transition: color 0.3s ease; }
+
+.notification-actions { display:flex; gap:0.5rem; }
+
+.notification-item.is-read { opacity: 0.55; }
+.notification-item.is-unread { 
+  background: linear-gradient(90deg, rgba(45,212,191,0.02), transparent);
+  transition: background 0.3s ease;
+}
+
+:root.light-mode .notification-item.is-unread {
+  background: linear-gradient(90deg, rgba(8, 145, 178, 0.08), transparent);
+}
+
+.button-outline { border-color: var(--border); background: transparent; color: var(--text); transition: all 0.3s ease; }
+
+:root.light-mode .button-outline {
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+@media (max-width:768px){
+    .notification-main{ flex-direction: column; align-items:flex-start; }
+    .notification-meta{ align-self:flex-end; }
+}
+
+/* "Mark all as read" button text larger */
+.mark-all-btn{
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+}
+
+
+:root.light-mode .content-card button.button-secondary,
+:root.light-mode .content-card button.button,
+:root.light-mode .content-card .button.button-secondary,
+:root.light-mode .content-card .mark-all-btn {
+  color: #ffffff !important;
+}
+
+:root.light-mode a.button.button-outline.back-button.back-button-global,
+:root.light-mode a.back-button.back-button-global,
+:root.light-mode a.button-outline.back-button,
+:root.light-mode .back-button-global,
+:root.light-mode .back-button {
+  color: #ffffff !important;
+}
+

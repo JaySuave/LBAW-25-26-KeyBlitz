@@ -1,0 +1,144 @@
+/* Dark Mode (Current design) */
+:root,
+:root.dark-mode {
+    --brand: #7c3aed;
+    --brand-strong: #6d28d9;
+    --text: #1f2937;
+    --muted: #4b5563;
+    --form-bg: #ffffff;
+    --form-border: #d1d5db;
+}
+
+/* Light Mode */
+:root.light-mode {
+    --brand: #7c3aed;
+    --brand-strong: #6d28d9;
+    --text: #0f172a;
+    --muted: #475569;
+    --form-bg: #e0f7fa;
+    --form-border: #cbd5e1;
+}
+
+:root.light-mode .auth-form label {
+    color: #0f172a;
+}
+
+/* Auth forms */
+.auth-form {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: grid;
+    gap: 0.9rem;
+}
+
+.auth-form input,
+.auth-form select,
+.auth-form textarea {
+    width: 100%;
+}
+
+.auth-form input[type="checkbox"] {
+    width: auto;
+    height: 1.1rem;
+    width: 1.1rem;
+    accent-color: var(--brand);
+}
+
+.auth-form label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.page-shell .auth-form label {
+    color: #e9ecf5;
+}
+
+.auth-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.auth-actions button,
+.auth-actions .button,
+.auth-actions .button-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.6rem;
+    border-radius: 10px;
+    min-width: 110px;
+    font-weight: 700;
+}
+
+.auth-actions .button-outline {
+    background: transparent;
+    color: var(--brand);
+    border: 1px solid var(--brand);
+}
+
+/* Ensure auth page action buttons keep readable white text in light mode */
+:root.light-mode .auth-actions .button,
+:root.light-mode .auth-actions button,
+:root.light-mode .auth-actions .button-primary,
+:root.light-mode .auth-actions .button-secondary,
+:root.light-mode .auth-actions a.button,
+:root.light-mode .auth-actions a.button-outline {
+    color: #ffffff !important;
+}
+
+.remember-field {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    line-height: 1.2;
+}
+
+.remember-field label {
+    margin: 0;
+}
+
+.remember-field input[type="checkbox"] {
+    margin: 0;
+    transform: translateY(1px);
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: -0.3rem;
+    margin-bottom: 0.4rem;
+}
+
+.page-shell .remember-field label,
+.page-shell .forgot-password a {
+    color: #cbd5e1;
+}
+
+.remember-field {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    line-height: 1.2;
+}
+
+.remember-field label {
+    margin: 0;
+}
+
+.remember-field input[type="checkbox"] {
+    margin: 0;
+    transform: translateY(1px);
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: -0.3rem;
+    margin-bottom: 0.4rem;
+}
+
+.page-shell .remember-field label,
+.page-shell .forgot-password a {
+    color: #cbd5e1;
+}

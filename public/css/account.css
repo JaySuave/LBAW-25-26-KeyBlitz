@@ -1,0 +1,366 @@
+/* =====================================================
+  Wishlist page styles
+  ===================================================== */
+
+.account-wrapper {
+  background: linear-gradient(180deg, #050b16, #0b1525);
+  padding: 1.5rem 1.25rem 1.75rem;
+  border-radius: 18px;
+  border: 1px solid #0f1f34;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  color: #e7edf7;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+:root.light-mode .account-wrapper {
+  background: linear-gradient(180deg, #e0f7fa, #f0fbfc);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  color: #0f172a;
+}
+
+.account-title {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+:root.light-mode .account-title {
+  color: #0f172a;
+}
+
+.account-meta {
+  margin: 0.15rem 0 0;
+  color: #94a3b8;
+  font-size: 1.25rem;
+}
+
+.account-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+:root.light-mode .account-hero {
+  align-items: center;
+}
+
+.account-hero {
+  margin-bottom: 1rem;
+}
+
+:root.light-mode .account-meta {
+  color: #475569;
+}
+
+.account-pill {
+  background: rgba(78, 164, 255, 0.12);
+  color: #4ea4ff;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+:root.light-mode .account-pill {
+  background: rgba(8, 145, 178, 0.15);
+  color: #0891b2;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 360px));
+  gap: 1rem;
+  justify-content: start;
+}
+
+.account-card {
+  background: linear-gradient(150deg, #0f1d30, #0c1a2a);
+  border: 1px solid #1e3552;
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 480px;
+}
+
+:root.light-mode .account-card {
+  background: linear-gradient(150deg, #e0f7fa, #f0fbfc);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.account-card h3 {
+  margin: 0;
+  color: #e7edf7;
+  font-size: 1.6rem;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+:root.light-mode .account-card h3 {
+  color: #0f172a;
+}
+
+.account-card .account-subtitle {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+:root.light-mode .account-card .account-subtitle {
+  color: #475569;
+}
+
+.account-card .account-chip {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #1e3552;
+  color: #cbd5e1;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 1.2rem;
+  margin-right: 0.35rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+:root.light-mode .account-card .account-chip {
+  background: rgba(8, 145, 178, 0.1);
+  border-color: #cbd5e1;
+  color: #0891b2;
+}
+
+.account-card-footer {
+  margin-top: 0.35rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.account-card-footer form {
+  margin: 0;
+}
+
+.account-btn,
+button.account-btn,
+a.account-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  letter-spacing: 0.01em;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  min-height: 48px;
+  min-width: 130px;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: none;
+}
+
+.account-btn.primary {
+  background: linear-gradient(120deg, #4ea4ff, #67c8ff);
+  color: #041226;
+  border-color: rgba(78, 164, 255, 0.45);
+  box-shadow: 0 10px 25px rgba(78, 164, 255, 0.3);
+}
+
+.account-btn.ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e7edf7;
+  border-color: #1e3552;
+}
+
+.account-btn.danger {
+  background: rgba(255, 76, 76, 0.12);
+  color: #ff8f8f;
+  border-color: rgba(255, 76, 76, 0.4);
+}
+
+.account-btn:hover {
+  transform: translateY(-1px);
+}
+
+.account-btn:active {
+  transform: translateY(0);
+}
+
+.account-btn:focus-visible {
+  outline: 2px solid #4ea4ff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(78, 164, 255, 0.25);
+}
+
+.account-empty {
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px dashed #1e3552;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.account-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0a1322;
+  border: 1px solid #1e3552;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Light mode variant for account table (orders/purchase history, etc.) */
+:root.light-mode .account-table {
+  background: #e0f7fa;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.account-table th,
+.account-table td {
+  padding: 0.85rem 0.9rem;
+  text-align: left;
+  color: #d9e3f3;
+}
+
+:root.light-mode .account-table th,
+:root.light-mode .account-table td {
+  color: #0b1220;
+}
+
+.account-table thead {
+  background: #0f1d30;
+  border-bottom: 1px solid #1e3552;
+}
+
+:root.light-mode .account-table thead {
+  background: rgba(8, 145, 178, 0.08);
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.account-table tbody tr:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.account-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+:root.light-mode .account-table tbody tr:nth-child(odd) {
+  background: rgba(8, 145, 178, 0.06);
+}
+
+:root.light-mode .account-table tbody tr:nth-child(even) {
+  background: rgba(8, 145, 178, 0.12);
+}
+
+.account-table a {
+  color: #4ea4ff;
+}
+
+:root.light-mode .account-table a {
+  color: #0891b2;
+}
+
+.account-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+
+.account-badge.completed {
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+:root.light-mode .account-badge.completed {
+  background: rgba(74, 222, 128, 0.18);
+  color: #166534;
+  border-color: rgba(74, 222, 128, 0.5);
+}
+
+.account-badge.pending {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.account-badge.default {
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.account-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #cbd5e1;
+  font-size: 1.10rem;
+}
+
+:root.light-mode .account-list {
+  color: #475569;
+}
+
+.account-list li {
+  margin-bottom: 0.25rem;
+}
+
+.account-list .muted {
+  color: #94a3b8;
+}
+
+.account-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   Purchase history styles
+   ===================================================== */
+
+@media (max-width: 780px) {
+  .account-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}

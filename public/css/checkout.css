@@ -1,0 +1,119 @@
+/* Checkout page specific styles (moved from app.css) */
+.checkout-page {
+    padding-top: 0.5rem;
+    padding-bottom: 2rem;
+}
+
+.checkout-page .list-group {
+    background: transparent;
+    border-radius: 10px;
+    overflow: visible;
+}
+
+.checkout-page .list-group-item {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    padding: 0.9rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.checkout-page .list-group-item strong {
+    color: var(--text);
+}
+
+.checkout-page .list-group-item .small.text-muted {
+    color: var(--text-secondary) !important;
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 1.2rem;
+}
+
+:root.light-mode .checkout-page .list-group-item .small.text-muted {
+    /* retain a darker muted tone in light mode */
+    color: var(--muted) !important;
+}
+
+.checkout-page .text-decoration-line-through {
+    color: var(--muted);
+    margin-right: 0.5rem;
+    opacity: 0.9;
+}
+
+.checkout-page .text-success {
+    color: #10b981;
+    font-weight: 700;
+    margin-left: 0.5rem;
+}
+
+.checkout-page .payment-method .form-check {
+    padding: 0.7rem 0.6rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.01);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.checkout-page .payment-method .form-check input[type="radio"] {
+    margin-top: 0.15rem;
+}
+
+.checkout-page .checkout-actions {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.checkout-page .checkout-actions .btn {
+    min-width: 170px;
+}
+
+.checkout-page .total-row {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+}
+
+@media (min-width: 980px) {
+    .checkout-page .page-grid.two-columns {
+        grid-template-columns: 1fr 400px;
+        gap: 1.75rem;
+    }
+    .checkout-page .checkout-actions {
+        justify-content: flex-start;
+    }
+}
+
+/* Make per-item prices visible and match the Total styling */
+.checkout-page .list-group-item > span,
+.checkout-page .list-group-item .fw-bold,
+.checkout-page .list-group-item .listing-price-amount {
+    color: var(--text) !important;
+    font-weight: 700;
+}
+
+.checkout-page .list-group-item .text-decoration-line-through {
+    color: var(--muted) !important;
+}
+
+.checkout-page .list-group-item span:not(.text-decoration-line-through):not(.text-success) {
+    color: var(--text) !important;
+}
+
+
+/* Ensure radios have a visible border in light mode to improve contrast */
+:root.light-mode .checkout-page .form-check-input[type="radio"] {
+    border: 2px solid rgba(0,0,0,0.28) !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+:root.light-mode .checkout-page .form-check-input[type="radio"]::before {
+    content: '';
+    display: inline-block;
+}

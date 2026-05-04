@@ -1,0 +1,506 @@
+openapi: 3.1.0
+info:
+  title: KeyBlitz Web API
+  version: "1.0"
+  description: Web Resources Specification (A7) for KeyBlitz - An online marketplace for digital game keys
+  x-fiddle-import-file: true
+
+servers:
+  - url: http://lbaw2516.lbaw.fe.up.pt
+    description: Production server
+
+tags:
+  - name: "M01: Authentication and Individual Profile"
+  - name: "M02: Catalog and Listings"
+  - name: "M03: Reviews and Wishlist"
+  - name: "M04: Orders and Transactions"
+  - name: "M05: User Administration and Static pages"
+
+paths:
+  # M01: Authentication & Profile
+  /login:
+    get:
+      tags: ["M01: Authentication and Individual Profile"]
+      summary: "R101: Login Form"
+      description: "Provide login form. Access: PUB"
+      operationId: R101
+      responses:
+        "200":
+          description: Show login UI
+    post:
+      tags: ["M01: Authentication and Individual Profile"]
+      summary: "R102: Login Action"
+      description: "Process login form. Access: PUB"
+      operationId: R102
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        "302":
+          description: Redirect after login
+          headers:
+            Location:
+              schema: { type: string }
+              examples:
+                302Error: { value: /login, description: Failed authentication }
+                302Success: { value: /, description: Successful login }
+
+  /logout:
+    post:
+      tags: ["M01: Authentication and Individual Profile"]
+      summary: "R103: Logout"
+      description: "Logout user. Access: USR"
+      operationId: R103
+      responses:
+        "302":
+          description: Redirect to home
+          headers:
+            Location: { schema: { type: string }, example: / }
+
+  /register:
+    get:
+      tags: ["M01: Authentication and Individual Profile"]
+      summary: "R104: Register Form"
+      description: "Show registration form. Access: PUB"
+      operationId: R104
+      responses:
+        "200":
+          description: Show sign-up UI
+    post:
+      tags: ["M01: Authentication and Individual Profile"]
+      summary: "R105: Register Action"
+      description: "Process registration. Access: PUB"
+      operationId: R105
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string }
+                email: { type: string }
+                password: { type: string }
+      responses:
+        "302":
+          description: Redirect after registration
+          headers:
+            Location:
+              schema: { type: string }
+              examples:
+                302Failure: { value: /register, description: Failed registration }
+                302Success: { value: /, description: Successful registration }
+
+  /profile/{id}:
+    get:
+      tags: ["M01: Authentication and Individual Profile"]
+      summary: "R106: View Profile"
+      description: "Show user profile. Access: USR"
+      operationId: R106
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Show profile UI
+    post:
+      tags: ["M01: Authentication and Individual Profile"]
+      summary: "R107: Edit Profile"
+      description: "Edit user profile. Access: OWN"
+      operationId: R107
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                bio: { type: string }
+      responses:
+        "302":
+          description: Redirect to profile page
+
+  # M02: Catalog & Listings
+  /:
+    get:
+      tags: ["M02: Catalog and Listings"]
+      summary: "R201: Home Page"
+      description: "Show home page. Access: PUB"
+      operationId: R201
+      responses: { "200": { description: Show home page UI } }
+
+  /games:
+    get:
+      tags: ["M02: Catalog and Listings"]
+      summary: "R202: Browse Games"
+      description: "Search and filter games catalog. Access: PUB"
+      operationId: R202
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: platform
+          schema: { type: string }
+      responses: { "200": { description: Show games catalog UI } }
+
+  /games/{id}:
+    get:
+      tags: ["M02: Catalog and Listings"]
+      summary: "R203: Game Details"
+      description: "Show details of a game. Access: PUB"
+      operationId: R203
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses: { "200": { description: Show game details UI } }
+
+  /seller/listings:
+    get:
+      tags: ["M02: Catalog and Listings"]
+      summary: "R204: Seller Listings"
+      description: "View seller listings. Access: SEL"
+      operationId: R204
+      responses: { "200": { description: Show seller listings UI } }
+    post:
+      tags: ["M02: Catalog and Listings"]
+      summary: "R205: Create Listing"
+      description: "Create new listing. Access: SEL"
+      operationId: R205
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [game_id, price, platform]
+              properties:
+                game_id: { type: integer }
+                price: { type: number }
+                platform: { type: string }
+      responses:
+        "302":
+          description: Redirect to seller listings
+
+  /seller/listings/{id}/edit:
+    post:
+      tags: ["M02: Catalog and Listings"]
+      summary: "R206: Edit Listing"
+      description: "Edit existing listing. Access: OWN"
+      operationId: R206
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                price: { type: number }
+      responses: { "302": { description: Redirect to listing details } }
+
+  # M03: Reviews & Wishlist
+  /reviews:
+    post:
+      tags: ["M03: Reviews and Wishlist"]
+      summary: "R301: Create Review"
+      description: "Add a review to a game. Access: USR"
+      operationId: R301
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [game_id, rating]
+              properties:
+                game_id: { type: integer }
+                rating: { type: integer }
+                comment: { type: string }
+      responses: { "302": { description: Redirect to game page } }
+
+  /reviews/{id}/edit:
+    post:
+      tags: ["M03: Reviews and Wishlist"]
+      summary: "R302: Edit Review"
+      description: "Edit review. Access: OWN"
+      operationId: R302
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                rating: { type: integer }
+                comment: { type: string }
+      responses: { "302": { description: Redirect to game page } }
+
+  /reviews/{id}/delete:
+    post:
+      tags: ["M03: Reviews and Wishlist"]
+      summary: "R303: Delete Review"
+      description: "Delete review. Access: OWN"
+      operationId: R303
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses: { "302": { description: Redirect to game page } }
+
+  /wishlist:
+    get:
+      tags: ["M03: Reviews and Wishlist"]
+      summary: "R304: View Wishlist"
+      description: "Show wishlist. Access: USR"
+      operationId: R304
+      responses: { "200": { description: Show wishlist UI } }
+    post:
+      tags: ["M03: Reviews and Wishlist"]
+      summary: "R305: Add to Wishlist"
+      description: "Add game to wishlist. Access: USR"
+      operationId: R305
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [game_id]
+              properties:
+                game_id: { type: integer }
+      responses: { "302": { description: Redirect to wishlist } }
+
+  /wishlist/remove/{id}:
+    post:
+      tags: ["M03: Reviews and Wishlist"]
+      summary: "R306: Remove from Wishlist"
+      description: "Remove game from wishlist. Access: USR"
+      operationId: R306
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses: { "302": { description: Redirect to wishlist } }
+
+  # M04: Orders & Transactions
+  /cart:
+    get:
+      tags: ["M04: Orders and Transactions"]
+      summary: "R401: View Cart"
+      description: "Show cart. Access: USR"
+      operationId: R401
+      responses: { "200": { description: Show cart UI } }
+
+  /cart/add:
+    post:
+      tags: ["M04: Orders and Transactions"]
+      summary: "R402: Add to Cart"
+      description: "Add listing to cart. Access: USR"
+      operationId: R402
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [listing_id]
+              properties:
+                listing_id: { type: integer }
+      responses: { "302": { description: Redirect to cart } }
+
+  /cart/remove/{id}:
+    post:
+      tags: ["M04: Orders and Transactions"]
+      summary: "R403: Remove from Cart"
+      description: "Remove listing from cart. Access: USR"
+      operationId: R403
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses: { "302": { description: Redirect to cart } }
+
+  /checkout:
+    get:
+      tags: ["M04: Orders and Transactions"]
+      summary: "R404: Checkout Page"
+      description: "Show checkout page. Access: USR"
+      operationId: R404
+      responses: { "200": { description: Show checkout UI } }
+    post:
+      tags: ["M04: Orders and Transactions"]
+      summary: "R405: Process Payment"
+      description: "Process payment. Access: USR"
+      operationId: R405
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [payment_method]
+              properties:
+                payment_method: { type: string }
+      responses: { "302": { description: Redirect after payment } }
+
+  /orders:
+    get:
+      tags: ["M04: Orders and Transactions"]
+      summary: "R406: Order History"
+      description: "Show user orders. Access: USR"
+      operationId: R406
+      responses: { "200": { description: Show order history UI } }
+
+  /orders/{id}:
+    get:
+      tags: ["M04: Orders and Transactions"]
+      summary: "R407: Order Details"
+      description: "Show order details. Access: OWN"
+      operationId: R407
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses: { "200": { description: Show order details UI } }
+
+  /seller/sales:
+    get:
+      tags: ["M04: Orders and Transactions"]
+      summary: "R408: Sales History"
+      description: "Show seller sales history. Access: SEL"
+      operationId: R408
+      responses: { "200": { description: Show sales history UI } }
+
+# M05: Admin & Static Pages
+  /faq:
+    get:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R510: FAQ"
+      description: "Show FAQ page. Access: PUB"
+      operationId: R510
+      responses: { "200": { description: Show FAQ UI } }
+
+  /about:
+    get:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R508: About"
+      description: "Show about page. Access: PUB"
+      operationId: R508
+      responses: { "200": { description: Show about UI } }
+
+  /contact:
+    get:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R509: Contact"
+      description: "Show contact page. Access: PUB"
+      operationId: R509
+      responses: { "200": { description: Show contact UI } }
+
+  /admin/users:
+    get:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R501: Manage Users"
+      description: "Search/manage users. Access: ADM"
+      operationId: R501
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+      responses: { "200": { description: Show user management UI } }
+
+  /admin/users/{id}/suspend:
+    post:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R502: Suspend User"
+      description: "Suspend user. Access: ADM"
+      operationId: R502
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses: { "302": { description: Redirect to user management } }
+
+  /admin/seller-applications:
+    get:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R503: View Seller Applications"
+      description: "Access pending seller applications. Access: ADM"
+      operationId: R503
+      responses: { "200": { description: Show applications UI } }
+
+  /admin/seller-applications/{id}/approve:
+    post:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R504: Approve Seller Application"
+      description: "Approve seller. Access: ADM"
+      operationId: R504
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses: { "302": { description: Redirect to applications list } }
+
+  /admin/reviews:
+    get:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R505: Moderate Reviews"
+      description: "View/moderate reviews. Access: ADM"
+      operationId: R505
+      responses: { "200": { description: Show moderation UI } }
+
+  /admin/categories:
+    get:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R506: Manage Categories"
+      description: "Manage game categories. Access: ADM"
+      operationId: R506
+      responses: { "200": { description: Show category management UI } }
+
+  /admin/reports:
+    get:
+      tags: ["M05: User Administration and Static pages"]
+      summary: "R507: View Reports"
+      description: "View abuse reports. Access: ADM"
+      operationId: R507
+      responses: { "200": { description: Show reports UI } }
+
+externalDocs:
+  url: https://git.fe.up.pt/lbaw/lbaw2425/lbaw2516/wikis/a7
+  description: Find more info here
